@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>厦门风俗文化 | 探索海上花园城市的魅力</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1E40AF', // 深蓝 - 代表海洋
+            secondary: '#F97316', // 橙色 - 代表闽南文化
+            accent: '#10B981', // 绿色 - 代表自然环境
+            dark: '#1E293B',
+            light: '#F8FAFC'
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .text-shadow-lg {
+        text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      }
+      .transition-custom {
+        transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      }
+      .scroll-smooth {
+        scroll-behavior: smooth;
+      }
+      .mask-gradient {
+        mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+      }
+    }
+  </style>
+</head>
+
+<body class="font-inter text-dark bg-light scroll-smooth">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300">
+    <nav class="bg-transparent px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+      <div class="flex items-center">
+        <a href="#" class="flex items-center space-x-2">
+          <span class="text-primary text-3xl"><i class="fa fa-ship"></i></span>
+          <span class="text-xl font-bold text-white text-shadow">厦门文化</span>
+        </a>
+      </div>
+      
+      <!-- 桌面导航 -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="#home" class="text-white hover:text-secondary transition-custom text-shadow">首页</a>
+        <a href="#attractions" class="text-white hover:text-secondary transition-custom text-shadow">景点</a>
+        <a href="#food" class="text-white hover:text-secondary transition-custom text-shadow">美食</a>
+        <a href="#culture" class="text-white hover:text-secondary transition-custom text-shadow">文化</a>
+        <a href="#gallery" class="text-white hover:text-secondary transition-custom text-shadow">图库</a>
+        <a href="#contact" class="text-white hover:text-secondary transition-custom text-shadow">联系我们</a>
+      </div>
+      
+      <!-- 移动端菜单按钮 -->
+      <div class="md:hidden">
+        <button id="menu-toggle" class="text-white text-2xl focus:outline-none">
+          <i class="fa fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="md:hidden bg-white shadow-lg absolute w-full left-0 top-full transform -translate-y-full opacity-0 transition-all duration-300 ease-in-out pointer-events-none">
+      <div class="px-4 py-3 space-y-3">
+        <a href="#home" class="block py-2 text-dark hover:text-secondary transition-custom">首页</a>
+        <a href="#attractions" class="block py-2 text-dark hover:text-secondary transition-custom">景点</a>
+        <a href="#food" class="block py-2 text-dark hover:text-secondary transition-custom">美食</a>
+        <a href="#culture" class="block py-2 text-dark hover:text-secondary transition-custom">文化</a>
+        <a href="#gallery" class="block py-2 text-dark hover:text-secondary transition-custom">图库</a>
+        <a href="#contact" class="block py-2 text-dark hover:text-secondary transition-custom">联系我们</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 英雄区域 -->
+  <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <div class="absolute inset-0 bg-gradient-to-r from-primary/70 to-dark/50 z-10"></div>
+      <img src="https://youimg1.c-ctrip.com/target/100k1d000001egioj6DF6.jpg" alt="厦门风景" class="w-full h-full object-cover">
+    </div>
+    
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+      <div class="max-w-3xl">
+        <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold text-white leading-tight text-shadow-lg mb-4">
+          探索厦门<br>海上花园城市
+        </h1>
+        <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/90 text-shadow mb-8 max-w-2xl">
+          厦门，一座融合了传统与现代、东方与西方文化的海滨城市，拥有独特的历史、风景和美食。
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#attractions" class="px-6 py-3 bg-secondary hover:bg-secondary/90 text-white font-medium rounded-lg transition-custom shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+            探索景点
+          </a>
+          <a href="#food" class="px-6 py-3 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white font-medium rounded-lg transition-custom border border-white/30">
+            品尝美食
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 滚动指示器 -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 animate-bounce">
+      <a href="#about" class="text-white text-3xl">
+        <i class="fa fa-angle-down"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 关于厦门 -->
+  <section id="about" class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row gap-12 items-center">
+        <div class="lg:w-1/2">
+          <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-dark mb-6">关于厦门</h2>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            厦门位于中国东南沿海，是福建省的副省级城市，也是中国最早开放的经济特区之一。这座城市拥有超过600年的历史，是闽南文化的重要代表。
+          </p>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            厦门由厦门本岛、鼓浪屿及其众多小岛屿和同安、集美、海沧、翔安等组成，陆地面积1699.39平方公里，海域面积390多平方公里。
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8">
+            <div class="bg-gray-100 rounded-lg p-4 text-center">
+              <div class="text-primary text-3xl font-bold mb-1">1,699</div>
+              <div class="text-sm text-gray-600">平方公里</div>
+            </div>
+            <div class="bg-gray-100 rounded-lg p-4 text-center">
+              <div class="text-primary text-3xl font-bold mb-1">429</div>
+              <div class="text-sm text-gray-600">万人口</div>
+            </div>
+            <div class="bg-gray-100 rounded-lg p-4 text-center">
+              <div class="text-primary text-3xl font-bold mb-1">21℃</div>
+              <div class="text-sm text-gray-600">年均温度</div>
+            </div>
+            <div class="bg-gray-100 rounded-lg p-4 text-center">
+              <div class="text-primary text-3xl font-bold mb-1">1980</div>
+              <div class="text-sm text-gray-600">经济特区</div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:w-1/2">
+          <div class="relative">
+            <div class="absolute -top-4 -left-4 w-24 h-24 bg-secondary/20 rounded-lg"></div>
+            <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-primary/20 rounded-lg"></div>
+            <img src="https://bpic.588ku.com/back_origin_min_pic/22/08/22/3e78011db1458207bf6a5417dffe21b9.jpg" alt="厦门城市风光" class="w-full h-auto rounded-lg shadow-xl relative z-10">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 景点展示 -->
+  <section id="attractions" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-dark mb-4">厦门景点</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">探索厦门最具代表性的景点，感受这座城市的独特魅力</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 鼓浪屿 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-custom group">
+          <div class="relative h-60 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1709229919646-3699ead369b5?q=80&w=2061&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="鼓浪屿" class="w-full h-full object-cover group-hover:scale-105 transition-custom duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent flex items-end">
+              <h3 class="text-white text-xl font-bold p-4">鼓浪屿</h3>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-gray-600 mb-4">
+              鼓浪屿是厦门最大的卫星岛，岛上保留了大量的欧式建筑，有"万国建筑博览群"之称。岛上无汽车，环境幽静，是著名的旅游胜地。
+            </p>
+            <div class="flex items-center text-sm text-gray-500">
+              <span class="mr-4"><i class="fa fa-map-marker text-primary mr-1"></i> 厦门本岛西南侧</span>
+              <span><i class="fa fa-clock-o text-primary mr-1"></i> 全天开放</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 南普陀寺 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-custom group">
+          <div class="relative h-60 overflow-hidden">
+            <img src="https://f.nanputuo.com/nanputuo/image/2023-08/1692345513000_55756.jpg" alt="南普陀寺" class="w-full h-full object-cover group-hover:scale-105 transition-custom duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent flex items-end">
+              <h3 class="text-white text-xl font-bold p-4">南普陀寺</h3>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-gray-600 mb-4">
+              南普陀寺始建于唐代，是闽南佛教圣地之一。寺内建筑宏伟，香火旺盛，寺后五老峰景色秀丽，是厦门重要的文化和旅游景点。
+            </p>
+            <div class="flex items-center text-sm text-gray-500">
+              <span class="mr-4"><i class="fa fa-map-marker text-primary mr-1"></i> 思明区五老峰下</span>
+              <span><i class="fa fa-clock-o text-primary mr-1"></i> 08:00-17:30</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 厦门大学 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-custom group">
+          <div class="relative h-60 overflow-hidden">
+            <img src="https://tr-osdcp.qunarzz.com/tr-osd-tr-space/img/4c8a79ec65a161733fe61bc4e4cc230c.jpg_r_720x480x95_8382f786.jpg" alt="厦门大学" class="w-full h-full object-cover group-hover:scale-105 transition-custom duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent flex items-end">
+              <h3 class="text-white text-xl font-bold p-4">厦门大学</h3>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-gray-600 mb-4">
+              厦门大学是中国最美的大学之一，校园依山傍海，建筑中西合璧，风景秀丽。校内的芙蓉隧道、思源谷等景点吸引了众多游客。
+            </p>
+            <div class="flex items-center text-sm text-gray-500">
+              <span class="mr-4"><i class="fa fa-map-marker text-primary mr-1"></i> 思明区思明南路422号</span>
+              <span><i class="fa fa-clock-o text-primary mr-1"></i> 限时段开放</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 环岛路 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-custom group">
+          <div class="relative h-60 overflow-hidden">
+            <img src="https://youimg1.c-ctrip.com/target/tg/790/142/556/9131388e1117427babe638d7c4ec61fe.jpg" alt="环岛路" class="w-full h-full object-cover group-hover:scale-105 transition-custom duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent flex items-end">
+              <h3 class="text-white text-xl font-bold p-4">环岛路</h3>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-gray-600 mb-4">
+              环岛路是厦门的标志性景观之一，全程43公里，沿途风景优美，是骑行、散步和观海的好去处。曾厝垵、黄厝海滩等景点都在环岛路旁。
+            </p>
+            <div class="flex items-center text-sm text-gray-500">
+              <span class="mr-4"><i class="fa fa-map-marker text-primary mr-1"></i> 厦门岛东南部</span>
+              <span><i class="fa fa-clock-o text-primary mr-1"></i> 全天开放</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 曾厝垵 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-custom group">
+          <div class="relative h-60 overflow-hidden">
+            <img src="https://ts1.tc.mm.bing.net/th/id/R-C.6bfa2ab46754f6a0ad282d306df3ec27?rik=B2ZXlFAaPwg3yA&riu=http%3a%2f%2fyouimg1.c-ctrip.com%2ftarget%2ffd%2ftg%2fg4%2fM05%2f1C%2fF6%2fCggYHlZ_tOmAJvIzABmw319Y2YY031.jpg&ehk=M1A2C%2bI%2bdeH8ROdBFTLG53KLBoka4910paTNjfZz6hs%3d&risl=&pid=ImgRaw&r=0" alt="曾厝垵" class="w-full h-full object-cover group-hover:scale-105 transition-custom duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent flex items-end">
+              <h3 class="text-white text-xl font-bold p-4">曾厝垵</h3>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-gray-600 mb-4">
+              曾厝垵原为一个小渔村，现已发展成为厦门最具特色的文创村和美食街。这里保留了渔村风貌，同时充满了文艺气息。
+            </p>
+            <div class="flex items-center text-sm text-gray-500">
+              <span class="mr-4"><i class="fa fa-map-marker text-primary mr-1"></i> 思明区环岛南路</span>
+              <span><i class="fa fa-clock-o text-primary mr-1"></i> 全天开放</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 集美学村 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-custom group">
+          <div class="relative h-60 overflow-hidden">
+            <img src="https://youimg1.c-ctrip.com/target/100w19000001640brDCFA.jpg" alt="集美学村" class="w-full h-full object-cover group-hover:scale-105 transition-custom duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent flex items-end">
+              <h3 class="text-white text-xl font-bold p-4">集美学村</h3>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-gray-600 mb-4">
+              集美学村是由著名爱国华侨领袖陈嘉庚先生创办的，包括多所学校和文化机构。这里的建筑融合了中西风格，环境优美。
+            </p>
+            <div class="flex items-center text-sm text-gray-500">
+              <span class="mr-4"><i class="fa fa-map-marker text-primary mr-1"></i> 集美区银江路183号</span>
+              <span><i class="fa fa-clock-o text-primary mr-1"></i> 全天开放</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-12">
+        <a href="#" class="inline-flex items-center px-6 py-3 bg-primary hover:bg-primary/90 text-white font-medium rounded-lg transition-custom shadow-lg hover:shadow-xl">
+          查看更多景点
+          <i class="fa fa-long-arrow-right ml-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 美食文化 -->
+  <section id="food" class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-dark mb-4">厦门美食</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">品尝厦门特色美食，感受闽南饮食文化的独特魅力</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 沙茶面 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-custom group">
+          <div class="relative h-60 overflow-hidden">
+            <img src="https://p4.itc.cn/q_70/images03/20221111/c1490070a85643ab859960db04756279.jpeg" alt="沙茶面" class="w-full h-full object-cover group-hover:scale-105 transition-custom duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent flex items-end">
+              <h3 class="text-white text-xl font-bold p-4">沙茶面</h3>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-gray-600 mb-4">
+              沙茶面是厦门最具代表性的小吃之一，以浓郁的沙茶酱为汤底，配以虾仁、瘦肉、豆腐等食材，味道香辣可口。
+            </p>
+            <div class="flex items-center text-sm text-gray-500">
+              <span class="mr-4"><i class="fa fa-star text-yellow-400 mr-1"></i> 必尝美食</span>
+              <span><i class="fa fa-map-marker text-primary mr-1"></i> 中山路、八市</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 土笋冻 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-custom group">
+          <div class="relative h-60 overflow-hidden">
+            <img src="https://cmsimg01.71360.com/data/u13150/public/201807/20180718/2018071816395813048.jpg" alt="土笋冻" class="w-full h-full object-cover group-hover:scale-105 transition-custom duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent flex items-end">
+              <h3 class="text-white text-xl font-bold p-4">土笋冻</h3>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-gray-600 mb-4">
+              土笋冻是厦门的特色小吃，以新鲜的土笋（星虫）熬制而成，口感Q弹，清凉爽口，配以蒜蓉、酱油等调料，风味独特。
+            </p>
+            <div class="flex items-center text-sm text-gray-500">
+              <span class="mr-4"><i class="fa fa-star text-yellow-400 mr-1"></i> 特色推荐</span>
+              <span><i class="fa fa-map-marker text-primary mr-1"></i> 八市、曾厝垵</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 花生汤 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-custom group">
+          <div class="relative h-60 overflow-hidden">
+            <img src="https://ts1.tc.mm.bing.net/th/id/OIP-C.cJJmKNi59zgwAeOoRlJVQQHaFa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="花生汤" class="w-full h-full object-cover group-hover:scale-105 transition-custom duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent flex items-end">
+              <h3 class="text-white text-xl font-bold p-4">花生汤</h3>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-gray-600 mb-4">
+              花生汤是厦门的传统甜品，以花生熬制而成，汤色乳白，花生软糯，香甜可口，是早餐或下午茶的绝佳选择。
+            </p>
+            <div class="flex items-center text-sm text-gray-500">
+              <span class="mr-4"><i class="fa fa-star text-yellow-400 mr-1"></i> 传统甜品</span>
+              <span><i class="fa fa-map-marker text-primary mr-1"></i> 黄则和花生汤店</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 海蛎煎 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-custom group">
+          <div class="relative h-60 overflow-hidden">
+            <img src="https://ts1.tc.mm.bing.net/th/id/R-C.d8fd05113a0b16ea6d80f4d791ad0305?rik=B8PgOxBeVb2xuQ&riu=http%3a%2f%2fn.sinaimg.cn%2fsinakd20210724ac%2f67%2fw1000h667%2f20210724%2f3938-9f630c4d99ca122c67ab90040760c8b3.jpg&ehk=t6Vel4Ck%2ffbMgSvJJuCEBpb2IE0%2bEB9ROS8rSrQ7rnc%3d&risl=&pid=ImgRaw&r=0" alt="海蛎煎" class="w-full h-full object-cover group-hover:scale-105 transition-custom duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent flex items-end">
+              <h3 class="text-white text-xl font-bold p-4">海蛎煎</h3>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-gray-600 mb-4">
+              海蛎煎是闽南地区的传统小吃，以新鲜海蛎、鸡蛋、地瓜粉为主要原料煎制而成，外酥里嫩，鲜香可口。
+            </p>
+            <div class="flex items-center text-sm text-gray-500">
+              <span class="mr-4"><i class="fa fa-star text-yellow-400 mr-1"></i> 闽南特色</span>
+              <span><i class="fa fa-map-marker text-primary mr-1"></i> 中山路、鼓浪屿</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 烧肉粽 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-custom group">
+          <div class="relative h-60 overflow-hidden">
+            <img src="https://img1.qunarzz.com/travel/poi/1604/dc/174c5b5ab307aaf7.jpg_720x300x95_aa199dda.jpg" alt="烧肉粽" class="w-full h-full object-cover group-hover:scale-105 transition-custom duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent flex items-end">
+              <h3 class="text-white text-xl font-bold p-4">烧肉粽</h3>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-gray-600 mb-4">
+              厦门烧肉粽以糯米、猪肉、香菇、虾米等为主要原料，包裹在竹叶中煮熟，味道香浓，口感丰富，是厦门的特色美食。
+            </p>
+            <div class="flex items-center text-sm text-gray-500">
+              <span class="mr-4"><i class="fa fa-star text-yellow-400 mr-1"></i> 传统名吃</span>
+              <span><i class="fa fa-map-marker text-primary mr-1"></i> 中山路、八市</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 春卷 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-custom group">
+          <div class="relative h-60 overflow-hidden">
+            <img src="https://ts1.tc.mm.bing.net/th/id/R-C.48a56525b715fa664dab5491e6c34381?rik=j4soBNo99MoHOw&riu=http%3a%2f%2fn.sinaimg.cn%2fsinacn%2f20171109%2f7415-fynstfh2393580.jpg&ehk=TjM5MAZkaBc90SEtIKTH%2fkc17PwJpww4oCh8nojxj70%3d&risl=&pid=ImgRaw&r=0" alt="春卷" class="w-full h-full object-cover group-hover:scale-105 transition-custom duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent flex items-end">
+              <h3 class="text-white text-xl font-bold p-4">春卷</h3>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-gray-600 mb-4">
+              厦门春卷以薄饼皮包裹各种蔬菜、肉类、海鲜等食材，卷成卷后食用，口感清爽，营养丰富，是厦门人喜爱的传统小吃。
+            </p>
+            <div class="flex items-center text-sm text-gray-500">
+              <span class="mr-4"><i class="fa fa-star text-yellow-400 mr-1"></i> 清爽可口</span>
+              <span><i class="fa fa-map-marker text-primary mr-1"></i> 各大餐馆、小吃摊</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-12">
+        <a href="#" class="inline-flex items-center px-6 py-3 bg-secondary hover:bg-secondary/90 text-white font-medium rounded-lg transition-custom shadow-lg hover:shadow-xl">
+          探索更多美食
+          <i class="fa fa-long-arrow-right ml-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 文化传统 -->
+  <section id="culture" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-dark mb-4">厦门文化</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">了解厦门丰富多彩的文化传统和民俗风情</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="space-y-8">
+            <!-- 闽南文化 -->
+            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-custom">
+              <div class="flex items-start">
+                <div class="bg-primary/10 p-3 rounded-lg mr-4">
+                  <i class="fa fa-building text-primary text-2xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold mb-2">闽南文化</h3>
+                  <p class="text-gray-600">
+                    厦门是闽南文化的重要代表城市，保留了丰富的闽南传统习俗和文化遗产。闽南语、南音、歌仔戏等都是闽南文化的重要组成部分。
+                  </p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 宗教文化 -->
+            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-custom">
+              <div class="flex items-start">
+                <div class="bg-primary/10 p-3 rounded-lg mr-4">
+                  <i class="fa fa-dharmachakra text-primary text-2xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold mb-2">宗教文化</h3>
+                  <p class="text-gray-600">
+                    厦门宗教文化丰富，佛教、道教、基督教、伊斯兰教等多种宗教并存。南普陀寺、梵天寺、海天堂构等宗教场所是厦门重要的文化景点。
+                  </p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 节庆习俗 -->
+            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-custom">
+              <div class="flex items-start">
+                <div class="bg-primary/10 p-3 rounded-lg mr-4">
+                  <i class="fa fa-calendar text-primary text-2xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold mb-2">节庆习俗</h3>
+                  <p class="text-gray-600">
+                    厦门保留了许多传统节庆习俗，如春节、元宵节、端午节、中秋节等。其中，端午节的龙舟赛和中秋节的博饼活动是厦门最具特色的节庆活动。
+                  </p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 建筑文化 -->
+            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-custom">
+              <div class="flex items-start">
+                <div class="bg-primary/10 p-3 rounded-lg mr-4">
+                  <i class="fa fa-home text-primary text-2xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold mb-2">建筑文化</h3>
+                  <p class="text-gray-600">
+                    厦门的建筑风格独特，融合了闽南传统建筑和西方建筑元素。鼓浪屿的欧式建筑、集美学村的嘉庚建筑、厦门的骑楼等都是厦门建筑文化的代表。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <div class="relative">
+            <div class="absolute -top-6 -left-6 w-28 h-28 bg-secondary/20 rounded-lg"></div>
+            <div class="absolute -bottom-6 -right-6 w-28 h-28 bg-primary/20 rounded-lg"></div>
+            <img src="https://images.unsplash.com/photo-1640572207124-acc3f53e0bd5?q=80&w=1160&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="厦门文化" class="w-full h-auto rounded-lg shadow-xl relative z-10">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 图片画廊 -->
+  <section id="gallery" class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-dark mb-4">厦门风景</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">欣赏厦门美丽的自然风光和城市景观</p>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- 鼓浪屿 -->
+        <div class="overflow-hidden rounded-xl group relative h-64 sm:h-80">
+          <img src="https://ts1.tc.mm.bing.net/th/id/R-C.a1470e07523b8fd28e3128fd4230829a?rik=X4Oilucb0blJCg&riu=http%3a%2f%2fimgbdb4.bendibao.com%2fxmbdb%2ftour%2f20226%2f20%2f2022620134507_19609.jpg&ehk=Dv7gOz8sGUVHNrCnQuQKLKm2TEhAcoflskpO5DAMCs0%3d&risl=&pid=ImgRaw&r=0" alt="鼓浪屿风光" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+            <div class="p-6">
+              <h3 class="text-white text-xl font-bold">鼓浪屿风光</h3>
+              <p class="text-white/80">海上花园，万国建筑博览</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 南普陀寺 -->
+        <div class="overflow-hidden rounded-xl group relative h-64 sm:h-80">
+          <img src="https://ts1.tc.mm.bing.net/th/id/R-C.c4cd59fe32337ab0d6ea37f4ceb437e9?rik=zk8EeEZbXk7s1Q&riu=http%3a%2f%2fseopic.699pic.com%2fphoto%2f50079%2f9843.jpg_wh1200.jpg&ehk=RyfMEI1dbYWlV92SKV2tSsnGztKj%2bWSOrkCI5Qzn%2fVs%3d&risl=&pid=ImgRaw&r=0" alt="南普陀寺" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+            <div class="p-6">
+              <h3 class="text-white text-xl font-bold">南普陀寺</h3>
+              <p class="text-white/80">闽南佛教圣地</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 环岛路 -->
+        <div class="overflow-hidden rounded-xl group relative h-64 sm:h-80">
+          <img src="https://preview.qiantucdn.com/58pic/BV/S-/P0/17/13/70W58PICfbwzAa47vWseX190_PIC2018.jpg!w1024_new_small_1" alt="环岛路海景" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+            <div class="p-6">
+              <h3 class="text-white text-xl font-bold">环岛路海景</h3>
+              <p class="text-white/80">最美海岸线</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 厦门大学 -->
+        <div class="overflow-hidden rounded-xl group relative h-64 sm:h-80">
+          <img src="https://ts1.tc.mm.bing.net/th/id/R-C.2502cad67a49021705d8520a594da994?rik=UApxQuDCvRBZsg&riu=http%3a%2f%2fimg95.699pic.com%2fphoto%2f50103%2f3532.jpg_wh860.jpg&ehk=huOG6KfNnyFL5wJ69dPCw18W%2baDPMp6nulE80CiN9i0%3d&risl=&pid=ImgRaw&r=0" alt="厦门大学" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+            <div class="p-6">
+              <h3 class="text-white text-xl font-bold">厦门大学</h3>
+              <p class="text-white/80">中国最美大学</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 曾厝垵 -->
+        <div class="overflow-hidden rounded-xl group relative h-64 sm:h-80">
+          <img src="https://img95.699pic.com/photo/50079/3174.jpg_wh860.jpg" alt="曾厝垵" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+            <div class="p-6">
+              <h3 class="text-white text-xl font-bold">曾厝垵</h3>
+              <p class="text-white/80">文艺渔村</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 集美学村 -->
+        <div class="overflow-hidden rounded-xl group relative h-64 sm:h-80">
+          <img src="https://youimg1.c-ctrip.com/target/100w19000001640brDCFA.jpg" alt="厦门风景" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+            <div class="p-6">
+              <h3 class="text-white text-xl font-bold">集美学村</h3>
+              <p class="text-white/80">嘉庚建筑风格</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-12">
+        <a href="#" class="inline-flex items-center px-6 py-3 bg-primary hover:bg-primary/90 text-white font-medium rounded-lg transition-custom shadow-lg hover:shadow-xl">
+          查看更多照片
+          <i class="fa fa-long-arrow-right ml-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系和订阅 -->
+  <section id="contact" class="py-20 bg-primary/5">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-dark mb-4">联系我们</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">订阅我们的通讯，获取厦门最新的旅游资讯和活动信息</p>
+        </div>
+        
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+          <div class="grid md:grid-cols-2">
+            <div class="p-8 md:p-12">
+              <h3 class="text-xl font-bold mb-6">订阅通讯</h3>
+              <form class="space-y-4">
+                <div>
+                  <label for="name" class="block text-sm font-medium text-gray-700 mb-1">姓名</label>
+                  <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-custom" placeholder="您的姓名">
+                </div>
+                <div>
+                  <label for="email" class="block text-sm font-medium text-gray-700 mb-1">邮箱</label>
+                  <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-custom" placeholder="您的邮箱地址">
+                </div>
+                <div>
+                  <label for="interest" class="block text-sm font-medium text-gray-700 mb-1">感兴趣的内容</label>
+                  <select id="interest" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-custom">
+                    <option value="">请选择</option>
+                    <option value="attractions">景点介绍</option>
+                    <option value="food">美食推荐</option>
+                    <option value="culture">文化活动</option>
+                    <option value="events">节庆活动</option>
+                  </select>
+                </div>
+                <button type="submit" class="w-full px-6 py-3 bg-primary hover:bg-primary/90 text-white font-medium rounded-lg transition-custom shadow-md hover:shadow-lg">
+                  订阅
+                </button>
+              </form>
+            </div>
+            
+            <div class="bg-primary p-8 md:p-12 text-white">
+              <h3 class="text-xl font-bold mb-6">联系信息</h3>
+              <div class="space-y-6">
+                <div class="flex items-start">
+                  <div class="bg-white/20 p-3 rounded-lg mr-4">
+                    <i class="fa fa-map-marker text-white"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-medium mb-1">地址</h4>
+                    <p class="text-white/80">厦门市思明区中山路200号</p>
+                  </div>
+                </div>
+                
+                <div class="flex items-start">
+                  <div class="bg-white/20 p-3 rounded-lg mr-4">
+                    <i class="fa fa-phone text-white"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-medium mb-1">电话</h4>
+                    <p class="text-white/80">+86 592-1234567</p>
+                  </div>
+                </div>
+                
+                <div class="flex items-start">
+                  <div class="bg-white/20 p-3 rounded-lg mr-4">
+                    <i class="fa fa-envelope text-white"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-medium mb-1">邮箱</h4>
+                    <p class="text-white/80">info@xiamen-culture.com</p>
+                  </div>
+                </div>
+                
+                <div class="flex items-start">
+                  <div class="bg-white/20 p-3 rounded-lg mr-4">
+                    <i class="fa fa-clock-o text-white"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-medium mb-1">工作时间</h4>
+                    <p class="text-white/80">周一至周五: 9:00 - 17:30</p>
+                    <p class="text-white/80">周六至周日: 10:00 - 16:00</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="mt-8">
+                <h4 class="font-medium mb-4">关注我们</h4>
+                <div class="flex space-x-4">
+                  <a href="#" class="bg-white/20 hover:bg-white/30 p-3 rounded-lg transition-custom">
+                    <i class="fa fa-weixin text-white"></i>
+                  </a>
+                  <a href="#" class="bg-white/20 hover:bg-white/30 p-3 rounded-lg transition-custom">
+                    <i class="fa fa-weibo text-white"></i>
+                  </a>
+                  <a href="#" class="bg-white/20 hover:bg-white/30 p-3 rounded-lg transition-custom">
+                    <i class="fa fa-instagram text-white"></i>
+                  </a>
+                  <a href="#" class="bg-white/20 hover:bg-white/30 p-3 rounded-lg transition-custom">
+                    <i class="fa fa-youtube-play text-white"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white pt-16 pb-8">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div>
+          <div class="flex items-center space-x-2 mb-6">
+            <span class="text-secondary text-3xl"><i class="fa fa-ship"></i></span>
+            <span class="text-xl font-bold">厦门文化</span>
+          </div>
+          <p class="text-gray-400 mb-6">
+            探索厦门，发现这座海上花园城市的独特魅力。我们致力于展示厦门的历史文化、自然风光和美食特色。
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-white transition-custom">
+              <i class="fa fa-weixin text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-custom">
+              <i class="fa fa-weibo text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-custom">
+              <i class="fa fa-instagram text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-custom">
+              <i class="fa fa-youtube-play text-xl"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-bold mb-6">快速链接</h3>
+          <ul class="space-y-3">
+            <li><a href="#home" class="text-gray-400 hover:text-white transition-custom">首页</a></li>
+            <li><a href="#about" class="text-gray-400 hover:text-white transition-custom">关于厦门</a></li>
+            <li><a href="#attractions" class="text-gray-400 hover:text-white transition-custom">景点介绍</a></li>
+            <li><a href="#food" class="text-gray-400 hover:text-white transition-custom">美食文化</a></li>
+            <li><a href="#culture" class="text-gray-400 hover:text-white transition-custom">文化传统</a></li>
+            <li><a href="#gallery" class="text-gray-400 hover:text-white transition-custom">图片画廊</a></li>
+            <li><a href="#contact" class="text-gray-400 hover:text-white transition-custom">联系我们</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-bold mb-6">热门景点</h3>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-custom">鼓浪屿</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-custom">南普陀寺</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-custom">厦门大学</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-custom">环岛路</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-custom">曾厝垵</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-custom">集美学村</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-custom">厦门植物园</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-bold mb-6">联系方式</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="fa fa-map-marker text-secondary mt-1 mr-3"></i>
+              <span class="text-gray-400">厦门市思明区中山路200号</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-phone text-secondary mt-1 mr-3"></i>
+              <span class="text-gray-400">+86 592-1234567</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-envelope text-secondary mt-1 mr-3"></i>
+              <span class="text-gray-400">info@xiamen-culture.com</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-clock-o text-secondary mt-1 mr-3"></i>
+              <span class="text-gray-400">周一至周五: 9:00 - 17:30</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-700 pt-8 mt-8">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-400 text-sm mb-4 md:mb-0">
+            &copy; 2023 厦门文化. 保留所有权利.
+          </p>
+          <div class="flex space-x-6">
+            <a href="#" class="text-gray-400 hover:text-white text-sm transition-custom">隐私政策</a>
+            <a href="#" class="text-gray-400 hover:text-white text-sm transition-custom">使用条款</a>
+            <a href="#" class="text-gray-400 hover:text-white text-sm transition-custom">Cookie政策</a>
+            <a href="#" class="text-gray-400 hover:text-white text-sm transition-custom">网站地图</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-dark/90', 'backdrop-blur-sm', 'shadow-lg');
+        navbar.classList.remove('bg-transparent');
+      } else {
+        navbar.classList.remove('bg-dark/90', 'backdrop-blur-sm', 'shadow-lg');
+        navbar.classList.add('bg-transparent');
+      }
+    });
+    
+    // 移动端菜单切换
+    menuToggle.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('opacity-0')) {
+        mobileMenu.classList.remove('opacity-0', '-translate-y-full', 'pointer-events-none');
+        mobileMenu.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        menuToggle.innerHTML = '<i class="fa fa-times"></i>';
+      } else {
+        mobileMenu.classList.add('opacity-0', '-translate-y-full', 'pointer-events-none');
+        mobileMenu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        menuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+      }
+    });
+    
+    // 关闭移动菜单（当点击菜单项时）
+    const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+    mobileMenuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('opacity-0', '-translate-y-full', 'pointer-events-none');
+        mobileMenu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        menuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+      });
+    });
+    
+    // 图片懒加载
+    document.addEventListener("DOMContentLoaded", function() {
+      const lazyImages = document.querySelectorAll("img");
+      
+      const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            const src = img.getAttribute("src");
+            img.setAttribute("src", src);
+            imageObserver.unobserve(img);
+          }
+        });
+      });
+      
+      lazyImages.forEach(img => {
+        imageObserver.observe(img);
+      });
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
